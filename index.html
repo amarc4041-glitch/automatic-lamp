@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome Bonus</title>
+<style>
+  body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#000428;
+    background:linear-gradient(135deg,#000428,#004e92);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+  }
+  .card{
+    background:rgba(0,0,0,0.7);
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 0 15px rgba(0,0,0,0.5);
+    width:360px;
+    text-align:center;
+  }
+  h1{
+    font-size:22px;
+    margin:10px 0;
+    color:#00e676;
+  }
+  h2{
+    font-size:18px;
+    margin:10px 0;
+    color:#ffd600;
+  }
+  .withdraw-box{
+    margin:15px 0;
+  }
+  input{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border:none;
+    border-radius:8px;
+    text-align:center;
+    font-size:15px;
+  }
+  .btn{
+    display:inline-block;
+    background:#ff9800;
+    padding:12px;
+    width:100%;
+    border:none;
+    border-radius:8px;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+  }
+  .btn:disabled{
+    background:#444;
+    cursor:not-allowed;
+  }
+  .channel-list{
+    margin-top:15px;
+    text-align:left;
+  }
+  .channel{
+    background:rgba(255,255,255,0.08);
+    margin:8px 0;
+    padding:12px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .channel span{
+    font-size:14px;
+  }
+  .join-btn{
+    background:#2196f3;
+    color:#fff;
+    border:none;
+    padding:6px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎉 Welcome Bonus</h1>
+    <h2>Win ₹170</h2>
+
+    <div class="withdraw-box">
+      <input type="text" id="upi" placeholder="Enter Your UPI ID">
+      <button class="btn" id="withdrawBtn" disabled>Withdraw</button>
+    </div>
+
+    <div class="channel-list" id="channels">
+      <div class="channel"><span>Channel 1</span><button class="join-btn" data-link="https://t.me/+nxUu-w3yNPs1OWY1">Join</button></div>
+      <div class="channel"><span>Channel 2</span><button class="join-btn" data-link="https://t.me/+xyfHXKLZalsyMmM1">Join</button></div>
+      <div class="channel"><span>Channel 3</span><button class="join-btn" data-link="https://t.me/+n1tltEGHUBllODQ1">Join</button></div>
+      <div class="channel"><span>Channel 4</span><button class="join-btn" data-link="https://t.me/+VwVCrdDmqe9lMmY1">Join</button></div>
+      <div class="channel"><span>Channel 5</span><button class="join-btn" data-link="https://t.me/+9eMHIKzz0tYyNDY1">Join</button></div>
+      <div class="channel"><span>Channel 6</span><button class="join-btn" data-link="https://t.me/+uO1wWSYzFZk2NzA1">Join</button></div>
+      <div class="channel"><span>Channel 7</span><button class="join-btn" data-link="https://t.me/addlist/nQsJn98hEi04Y2E1">Join</button></div>
+      <div class="channel"><span>Channel 8</span><button class="join-btn" data-link="https://t.me/+GM-rHbUizrg5YzQ9">Join</button></div>
+      <div class="channel"><span>Channel 9</span><button class="join-btn" data-link="https://t.me/+fi5WNl9lVG5mNDNl">Join</button></div>
+    </div>
+  </div>
+
+<script>
+  const upiInput=document.getElementById('upi');
+  const withdrawBtn=document.getElementById('withdrawBtn');
+  const joinBtns=document.querySelectorAll('.join-btn');
+
+  let joined={};
+  joinBtns.forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      window.open(btn.dataset.link,'_blank');
+      joined[btn.dataset.link]=true;
+      checkAll();
+    });
+  });
+
+  upiInput.addEventListener('input',checkAll);
+
+  function checkAll(){
+    const allJoined=[...joinBtns].every(b=>joined[b.dataset.link]);
+    const validUpi=upiInput.value.includes('@');
+    withdrawBtn.disabled=!(allJoined && validUpi);
+  }
+
+  withdrawBtn.addEventListener('click',()=>{
+    alert("✅ Withdrawal Request Submitted!\nProcessing Time: 2-4 hours.");
+  });
+</script>
+</body>
+  </html>
